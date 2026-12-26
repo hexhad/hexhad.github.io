@@ -42,6 +42,12 @@ The site is static with no build step, so GitHub Pages serves it straight from `
 | **Trail**: Git blame, a commit graph and file history for VS Code | VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=hexhad.git-trail) |
 | **Sidecast**: iOS simulators and Android emulators, live beside your code in VS Code | VS Code | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=hexhad.sidecast) |
 | **Akshara** (අක්ෂර · அட்சரம்): a Sinhala, Tamil and English keyboard that types the way they sound | Android | [website](https://akshara-keyboard.vercel.app/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.akshara) |
+| **Olu**: a private period and cycle tracker | Android | [website](https://olu-web-three.vercel.app/) |
+| **Ebb**: see which apps use your data, and stop them | Android | [website](https://network-monitor-web-eight.vercel.app/) |
+| **Strata**: look inside every app on your phone | Android | [website](https://strata-web-zeta.vercel.app/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.strata) |
+| **What We Cook**: decide what to cook tonight | Android | [website](https://what-we-cook-web.vercel.app/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.whatwecook) |
+| **Nodstop**: sleep on the bus. Wake up at your stop | Android | [website](https://nodstop-web.vercel.app/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.nodstop) |
+| **Ripple**: know when someone walks between your phone and your WiFi router | Android | [website](https://ripple-web-eight.vercel.app/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.ripple) |
 | **Montage**: an offline video editor (in the works) | Android | |
 | **Lattice**: ten puzzle and duel games on one grid (in the works) | Android, iOS | |
 | **Long Way Home**: a calm, endless drive through rain, sun and mist, with lofi on the radio | Web | [play now](https://long-way-home-tawny.vercel.app/) |
