@@ -103,7 +103,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Abhaya+Libre:wght@500;600&display=swap">
-<link rel="stylesheet" href="css/hexhad.css?v=51">
+<link rel="stylesheet" href="css/hexhad.css?v=52">
 <script>
 // Theme before first paint: saved choice, else the system appearance, else dark.
 (function () {
@@ -185,18 +185,8 @@
       <div class="hero-head">
         <h1 id="hero-title" class="split" aria-label="Mobile apps, built to ship."><span class="w" aria-hidden="true"><span style="--w:0">Mobile</span></span> <span class="w" aria-hidden="true"><span style="--w:1">apps,</span></span> <span class="w" aria-hidden="true"><span style="--w:2">built</span></span> <span class="w" aria-hidden="true"><span style="--w:3">to</span></span> <span class="w" aria-hidden="true"><span style="--w:4">ship.</span></span></h1>
       </div>
-      <div class="cell">
-        <div class="cell-core" aria-hidden="true"></div>
-        <div class="fur"><img class="fur-still" src="src/brand/fur-cell.webp" alt="" width="1000" height="1000" fetchpriority="high"></div>
-        <ul class="comb" id="hero-apps" inert>
-            <li style="--n:0"><a href="apps/#p-olu" aria-label="Olu"><img src="src/products/olu-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
-            <li style="--n:1"><a href="apps/#p-barqr" aria-label="BarQR"><img src="src/products/barqr-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
-            <li style="--n:2"><a href="apps/#p-splice" aria-label="Splice"><img src="src/products/splice-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
-            <li style="--n:3"><a href="apps/#p-nodstop" aria-label="Nodstop"><img src="src/products/nodstop-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
-            <li style="--n:4"><a href="apps/#p-akshara" aria-label="Akshara"><img src="src/products/akshara-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
-            <li style="--n:5"><a href="apps/#p-strata" aria-label="Strata"><img src="src/products/strata-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
-        </ul>
-        <button class="cell-btn" type="button" aria-expanded="false" aria-controls="hero-apps"><span class="cell-btn-t">Open</span><span class="sr-only"> the apps inside</span></button>
+      <div class="cell" aria-hidden="true">
+        <div class="fur"><img class="fur-still" src="src/brand/fur-mark.webp" alt="" width="1000" height="1000" fetchpriority="high"></div>
       </div>
       <div class="hero-foot">
         <p class="hero-sub">A studio that puts mobile first: tappable prototypes, Android and iOS apps, web apps and the backends behind them, all the way to release.</p>
@@ -205,6 +195,14 @@
           <a href="#products" class="btn btn-ghost">See the work</a>
         </div>
       </div>
+      <ul class="hero-apps" aria-label="Some of the apps">
+        <li><a href="apps/#p-olu"><img src="src/products/olu-icon.webp" alt="" width="64" height="64" decoding="async"><span>Olu</span></a></li>
+        <li><a href="apps/#p-barqr"><img src="src/products/barqr-icon.webp" alt="" width="64" height="64" decoding="async"><span>BarQR</span></a></li>
+        <li><a href="apps/#p-splice"><img src="src/products/splice-icon.webp" alt="" width="64" height="64" decoding="async"><span>Splice</span></a></li>
+        <li><a href="apps/#p-nodstop"><img src="src/products/nodstop-icon.webp" alt="" width="64" height="64" decoding="async"><span>Nodstop</span></a></li>
+        <li><a href="apps/#p-akshara"><img src="src/products/akshara-icon.webp" alt="" width="64" height="64" decoding="async"><span>Akshara</span></a></li>
+        <li><a href="apps/#p-strata"><img src="src/products/strata-icon.webp" alt="" width="64" height="64" decoding="async"><span>Strata</span></a></li>
+      </ul>
       <a class="hero-count" href="apps/"><strong>30</strong><span>apps and tools built</span></a>
     </div>
   </section>
@@ -597,6 +595,6 @@
 
 <output class="toast glass" id="toast" aria-live="polite"></output>
 
-<script type="module" src="js/main.js?v=35"></script>
+<script type="module" src="js/main.js?v=36"></script>
 </body>
 </html>

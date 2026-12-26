@@ -174,25 +174,12 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
   });
 });
 
-// ── Hero: a cell of fur (js/fur.js). "Open" parts it and shows six apps; the still picture stays without WebGL ──
+// ── Hero: a cell of fur with the mark dyed in (js/fur.js); the still picture stays without WebGL ──
 if (cell) {
-  const btn = cell.querySelector('.cell-btn');
-  const comb = cell.querySelector('.comb');
-  let fur = null;
-  const setOpen = (on) => {
-    cell.classList.toggle('is-open', on);
-    btn.setAttribute('aria-expanded', String(on));
-    btn.querySelector('.cell-btn-t').textContent = on ? 'Close' : 'Open';
-    comb.inert = !on;
-    fur?.setOpen(on);
-  };
-  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
-  cell.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !comb.inert) { setOpen(false); btn.focus(); } });
   const boot = async () => {
     try {
-      const { mountFur } = await import('./fur.js?v=1');
-      fur = mountFur({ host: cell.querySelector('.fur'), reducedMotion });
-      if (!comb.inert) fur?.setOpen(true); // opened before the fur arrived
+      const { mountFur } = await import('./fur.js?v=2');
+      mountFur({ host: cell.querySelector('.fur'), reducedMotion });
     } catch (err) {
       console.warn('[hero] fur unavailable, using the still picture', err);
     }
