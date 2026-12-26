@@ -71,7 +71,7 @@ The identity is documented at [`docs/brand.html`](https://hexhad.github.io/docs/
 - **Colour**: Graphite neutrals (`#0A0B0D` to `#F4F5F6`) and one accent, Cell Mint `#43E0A0` (`#0A7A52` for small text on light)
 - **Hero and contact cards**: Pine `#0F4A3E` cut into Bone `#E6E9E5` along a hexagon edge, the same in both appearances
 - **Type**: Geist on the site (Abhaya Libre for Sinhala); Geist Mono stays in the brand docs
-- **Motion**: the hero is a hexagon of fur (34,000 strands, plain WebGL2, no library) that combs under the pointer and parts to show six apps; everything else keeps still
+- **Motion**: the hero is a hexagon of fur (34,000 strands, plain WebGL2, no library) with the H of the mark dyed in, that combs under the pointer (keep its face full: no hole, parting or button on it); everything else keeps still
 
 ## Project layout
 
@@ -79,7 +79,7 @@ The identity is documented at [`docs/brand.html`](https://hexhad.github.io/docs/
 index.html              page markup, SEO and structured data
 css/hexhad.css          styles and design tokens (dark and light)
 js/main.js              theme toggle, reveals, active nav and tab pill, copy buttons, lazy WebGL boot
-js/fur.js               the hero's fur cell (WebGL2, loaded on idle; src/brand/fur-cell.webp shows without it)
+js/fur.js               the hero's fur cell (WebGL2, loaded on idle; src/brand/fur-mark.webp shows without it)
 src/brand/              mark, favicon, app icon
 src/products/           product icons and screenshots
 docs/brand.html         brand guidelines board
