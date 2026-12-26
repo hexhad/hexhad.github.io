@@ -29,7 +29,7 @@ The site is static with no build step, so GitHub Pages serves it straight from `
 | **BarQR**: QR and barcode maker and scanner | Android | [website](https://barqr-site.vercel.app/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.barqr) |
 | **Droid Transfer**: Android file transfer for Mac | macOS | [website](https://droid-transfer-web.vercel.app/) |
 | **MirrorMe**: a camera for iOS Simulators and Android emulators | macOS | [website](https://mirror-me-web.vercel.app/) |
-| **Morse Code**: type a message and feel it as vibration | Android | [website](https://hexhad.github.io/morsecode-web/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.morsecode) |
+| **Morse Code**: type a message and feel it as vibration | Android | [website](https://morsecode-web.vercel.app/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.morsecode) |
 | **Splice**: cut, join and polish audio, offline | Android | [website](https://splice-web-one.vercel.app/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.splice) |
 | **DiskKeeper**: a Mac disk cleaner that knows your projects | macOS | [website](https://disk-keeper-web.vercel.app/) |
 | **Hive**: one local memory for Claude Code across every project | macOS | |
