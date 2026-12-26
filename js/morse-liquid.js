@@ -208,7 +208,8 @@ export async function mountMorse({ host, reducedMotion, theme = 'dark', onLetter
     el[key] += el[v] * dt;
   }
 
-  let letter = 0, letterT = 0, slots = [];
+  const ROUNDS = 2; // spells the word twice, then rests: nothing moves forever
+  let letter = 0, letterT = 0, slots = [], round = 1, resting = false;
   function setLetter(i, snap = false) {
     letter = i;
     letterT = 0;
@@ -240,7 +241,11 @@ export async function mountMorse({ host, reducedMotion, theme = 'dark', onLetter
       const on = slots[k] && playT >= slots[k].on && playT < slots[k].off;
       el.glow += ((on ? 1 : 0) - el.glow) * Math.min(1, dt * (on ? 28 : 7));
     });
-    if (!reducedMotion && letterT > MORPH + playLength(PATTERNS[WORD[letter]]) + HOLD) setLetter((letter + 1) % WORD.length);
+    if (!reducedMotion && !resting && letterT > MORPH + playLength(PATTERNS[WORD[letter]]) + HOLD) {
+      const next = (letter + 1) % WORD.length;
+      if (next === 0 && ++round > ROUNDS) { resting = true; setLetter(0); slots = []; onLetter(-1); } // back to four still drops, whole word lit
+      else if (!resting) setLetter(next);
+    }
   }
 
   const t0 = performance.now();
@@ -270,9 +275,10 @@ export async function mountMorse({ host, reducedMotion, theme = 'dark', onLetter
     step(dt);
     uniforms.uLight.value.lerp(lightTarget, Math.min(1, dt * 4));
     draw();
+    if (resting && letterT > 2) { stop(); return; }
     raf = requestAnimationFrame(frame);
   }
-  function start() { if (running || !inView || document.hidden) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
+  function start() { if (running || !inView || document.hidden || (resting && letterT > 2)) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
   function stop() { running = false; cancelAnimationFrame(raf); }
 
   function resize() {
@@ -302,8 +308,8 @@ export async function mountMorse({ host, reducedMotion, theme = 'dark', onLetter
 
   function replay() {
     if (reducedMotion) { setLetter((letter + 1) % WORD.length, true); draw(); return letter; }
-    letterT = MORPH; // play the current letter again from its first drop
-    return letter;
+    round = 1; resting = false; setLetter(0); start(); // spell the word again from the start
+    return 0;
   }
 
   function dispose() {

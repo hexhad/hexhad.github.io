@@ -35,7 +35,7 @@
       "url": "https://hexhad.github.io/",
       "name": "HEXHAD",
       "inLanguage": "en",
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-26",
       "publisher": { "@id": "https://hexhad.github.io/#org" }
     },
     {
@@ -100,11 +100,9 @@
 <link rel="icon" type="image/svg+xml" href="src/brand/favicon.svg">
 <link rel="icon" type="image/png" href="src/favicon.png">
 <link rel="apple-touch-icon" href="src/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Abhaya+Libre:wght@500;600&display=swap">
-<link rel="stylesheet" href="css/hexhad.css?v=50">
+<link rel="preload" href="src/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/hexhad.css?v=71">
 <script>
 // Theme before first paint: saved choice, else the system appearance, else dark.
 (function () {
@@ -190,11 +188,13 @@
           <a href="#contact" class="btn btn-primary magnetic">Start a project <span class="ic" aria-hidden="true"><svg><use href="#i-arrow-right"/></svg></span></a>
           <a href="#products" class="btn btn-ghost">See the work</a>
         </div>
+        <div class="hero-apps rise" style="--i:3"><a href="apps/#p-olu" aria-label="Olu" title="Olu"><img src="src/products/olu-icon.webp" alt="" width="96" height="96"></a><a href="apps/#p-ebb" aria-label="Ebb" title="Ebb"><img src="src/products/ebb-icon.webp" alt="" width="96" height="96"></a><a href="apps/#p-strata" aria-label="Strata" title="Strata"><img src="src/products/strata-icon.webp" alt="" width="96" height="96"></a><a href="apps/#p-akshara" aria-label="Akshara" title="Akshara"><img src="src/products/akshara-icon.webp" alt="" width="96" height="96"></a><a href="apps/#p-barqr" aria-label="BarQR" title="BarQR"><img src="src/products/barqr-icon.webp" alt="" width="96" height="96"></a><a href="apps/#p-splice" aria-label="Splice" title="Splice"><img src="src/products/splice-icon.webp" alt="" width="96" height="96"></a><a class="hero-all" href="apps/">See all 30 apps</a></div>
       </div>
-      <div class="morse rise" style="--i:3">
+      <div class="morse rise" style="--i:4">
         <button class="morse-stage" type="button" aria-label="Play HEXHAD in Morse code">
           <span class="morse-fallback" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>
+        <p class="morse-word"><span aria-hidden="true"><b>H</b><b>E</b><b>X</b><b>H</b><b>A</b><b>D</b></span>in Morse code. Tap to play.</p>
       </div>
       </div>
     </div>
@@ -277,11 +277,12 @@
         <div class="prod-links head-links">
           <a class="chip-link" href="apps/">All apps <span class="ic" aria-hidden="true"><svg><use href="#i-arrow-right"/></svg></span></a>
           <a class="chip-link play-cta" href="https://play.google.com/store/apps/dev?id=8754092113554492303" target="_blank" rel="noopener">Google Play</a>
+          <button class="chip-link wall-pause" type="button" aria-pressed="false" aria-controls="app-wall">Pause moving icons</button>
         </div>
       </div>
     </div>
 
-    <nav class="app-wall reveal" aria-label="HEXHAD apps">
+    <nav class="app-wall reveal" id="app-wall" aria-label="HEXHAD apps">
       <div class="wall-row">
         <ul class="wall-track">
             <li><a href="apps/#p-notchpal" title="NotchPal"><img src="src/products/notchpal-icon.webp" alt="NotchPal" width="96" height="96" loading="lazy"></a></li>
@@ -432,25 +433,25 @@
       <div class="platforms">
         <a class="plat spot reveal" href="apps/?show=android" style="--i:0">
           <span class="svc-ic" aria-hidden="true"><svg><use href="#i-device-mobile"/></svg></span>
-          <h3>Android</h3>
+          <h3>Android <span>12</span></h3>
           <p>Everyday tools for your phone, from QR codes to audio editing. Most are on Google Play.</p>
           <span class="plat-go" aria-hidden="true"><svg><use href="#i-arrow-right"/></svg></span>
         </a>
         <a class="plat spot reveal" href="apps/?show=mac" style="--i:1">
           <span class="svc-ic" aria-hidden="true"><svg><use href="#i-desktop"/></svg></span>
-          <h3>Mac</h3>
+          <h3>Mac <span>7</span></h3>
           <p>Small utilities that live in the notch and the menu bar, and move files to and from Android.</p>
           <span class="plat-go" aria-hidden="true"><svg><use href="#i-arrow-right"/></svg></span>
         </a>
         <a class="plat spot reveal" href="apps/?show=web" style="--i:2">
           <span class="svc-ic" aria-hidden="true"><svg><use href="#i-browser"/></svg></span>
-          <h3>Web</h3>
+          <h3>Web <span>4</span></h3>
           <p>Games and tools that run in any browser, with nothing to install.</p>
           <span class="plat-go" aria-hidden="true"><svg><use href="#i-arrow-right"/></svg></span>
         </a>
         <a class="plat spot reveal" href="apps/?show=dev" style="--i:3">
           <span class="svc-ic" aria-hidden="true"><svg><use href="#i-puzzle-piece"/></svg></span>
-          <h3>For developers</h3>
+          <h3>For developers <span>13</span></h3>
           <p>Tools for people who build apps: simulator cameras, performance checks and Claude Code.</p>
           <span class="plat-go" aria-hidden="true"><svg><use href="#i-arrow-right"/></svg></span>
         </a>
@@ -563,7 +564,7 @@
     <div class="wrap">
       <div class="contact-mark" data-src="src/brand/hexhad-mark.svg" aria-hidden="true"><img src="src/brand/hexhad-mark.svg" alt="" width="160" height="160" loading="lazy"></div>
       <div class="reveal">
-        <h2 class="h2" id="contact-title">Have an app in mind? <em>Let&apos;s build it.</em></h2>
+        <h2 class="h2" id="contact-title">Have an app in mind? <em>Let’s build it.</em></h2>
         <p class="lede">Tell HEXHAD what you want to make: a new app, a desktop tool, or help with one you already have. Every message gets a personal reply.</p>
         <div class="contact-cta">
           <a class="btn btn-primary magnetic" href="mailto:hashandharmapriya@gmail.com"><span class="ic" aria-hidden="true"><svg><use href="#i-envelope-simple"/></svg></span>Start a project</a>
@@ -592,6 +593,6 @@
 
 <output class="toast glass" id="toast" aria-live="polite"></output>
 
-<script type="module" src="js/main.js?v=34"></script>
+<script type="module" src="js/main.js?v=50"></script>
 </body>
 </html>

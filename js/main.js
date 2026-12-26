@@ -156,6 +156,13 @@ if (!reducedMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) 
   });
 }
 
+// ── Pause the drifting icons ──
+const wallPause = document.querySelector('.wall-pause');
+wallPause?.addEventListener('click', () => {
+  const paused = document.getElementById('app-wall').classList.toggle('paused');
+  wallPause.setAttribute('aria-pressed', String(paused));
+});
+
 // ── Toast + copy buttons (install commands, email) ──
 const toast = document.getElementById('toast');
 let toastTimer = 0;
@@ -188,7 +195,9 @@ const canVibrate = 'vibrate' in navigator && matchMedia('(pointer: coarse)').mat
 let morseMod = null;
 let currentLetter = 0;
 function showLetter(i) {
-  currentLetter = i;
+  currentLetter = Math.max(i, 0);
+  // the caption lights the letter being played, or the whole word at rest (-1)
+  document.querySelectorAll('.morse-word b').forEach((b, k) => b.classList.toggle('on', i < 0 || k === i));
 }
 stage?.addEventListener('click', () => {
   const i = morse ? morse.replay() : currentLetter;
@@ -197,7 +206,7 @@ stage?.addEventListener('click', () => {
 async function mountMorseScene() {
   if (!stage) return;
   try {
-    morseMod = await import('./morse-liquid.js?v=8');
+    morseMod = await import('./morse-liquid.js?v=9');
     if (!document.createElement('canvas').getContext('webgl2')) return; // static dots stay
     morse = await morseMod.mountMorse({ host: stage, reducedMotion, theme: root.dataset.theme, onLetter: showLetter });
     morse.setTheme(root.dataset.theme); // theme may have changed mid-load
@@ -249,5 +258,6 @@ if (contactEl) {
 }
 
 const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
-const boot = () => { idle(mountMorseScene, { timeout: 800 }); idle(mountScene, { timeout: 1500 }); };
+// data saver on: keep the still pictures, skip the 3D library
+const boot = () => { if (navigator.connection?.saveData) return; idle(mountMorseScene, { timeout: 800 }); idle(mountScene, { timeout: 1500 }); };
 if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot, { once: true });
