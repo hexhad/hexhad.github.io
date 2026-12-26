@@ -18,7 +18,7 @@
 Home of **HEXHAD**, an independent, mobile-first studio building apps and tools for Android, iOS, macOS and Windows.
 HEXHAD is run by [Hashan Dharmapriya](https://linkedin.com/in/hashandharmapriya).
 
-The site is static with no build step, so GitHub Pages serves it straight from `master`. The homepage shows six featured apps; the full catalog, with platform filters and search, lives at [`/apps/`](https://hexhad.github.io/apps/) (`apps/index.html`). A new app needs a card there and, if it should be featured, a place on the homepage.
+The site is static with no build step, so GitHub Pages serves it straight from `master`. The homepage shows six featured apps; the full catalog, with platform filters and search, lives at [`/apps/`](https://hexhad.github.io/apps/) (`apps/index.html`). A new app needs a card there and, if it should be featured, a place on the homepage. When the catalog grows, also change “See all 30 apps” and the numbers on the platform tiles in `index.html`.
 
 ## Products
 
@@ -69,8 +69,8 @@ The identity is documented at [`docs/brand.html`](https://hexhad.github.io/docs/
 
 - **Mark**: a hex cell around an H whose crossbar dips at 30°, so every cut runs parallel to a hexagon edge (`src/brand/hexhad-mark.svg`)
 - **Colour**: Graphite neutrals (`#0A0B0D` to `#F4F5F6`) and one accent, Cell Mint `#43E0A0` (`#0A7A52` for small text on light)
-- **Type**: Geist on the site (Abhaya Libre for Sinhala); Geist Mono stays in the brand docs
-- **Motion**: the hero spells HEXHAD in Morse as water drops (Three.js) over a noise-displaced shader gradient; the closing mark is glowing liquid chrome
+- **Type**: Geist, served from `src/fonts/` (Abhaya Libre for Sinhala on `/apps/`); Geist Mono stays in the brand docs
+- **Motion**: the hero spells HEXHAD in Morse as water drops (Three.js), twice, then rests; the letters below light up with it; it sits over a noise-displaced shader gradient; the closing mark is glowing liquid chrome
 
 ## Project layout
 
