@@ -102,9 +102,8 @@
 <link rel="apple-touch-icon" href="src/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Abhaya+Libre:wght@500;600&display=swap">
-<link rel="stylesheet" href="css/hexhad.css?v=50">
+<link rel="stylesheet" href="css/hexhad.css?v=51">
 <script>
 // Theme before first paint: saved choice, else the system appearance, else dark.
 (function () {
@@ -181,22 +180,32 @@
 <main id="main">
 
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="scene-host" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1 id="hero-title" class="split" aria-label="Mobile apps, built to ship."><span class="w" aria-hidden="true"><span style="--w:0">Mobile</span></span> <span class="w" aria-hidden="true"><span style="--w:1">apps,</span></span> <span class="w" aria-hidden="true"><span style="--w:2">built</span></span> <em><span class="w" aria-hidden="true"><span style="--w:3">to</span></span> <span class="w" aria-hidden="true"><span style="--w:4">ship.</span></span></em></h1>
-        <p class="hero-sub rise" style="--i:1">A studio that puts mobile first: tappable prototypes, Android and iOS apps, web apps and the backends behind them, all the way to release.</p>
-        <div class="hero-cta rise" style="--i:2">
-          <a href="#contact" class="btn btn-primary magnetic">Start a project <span class="ic" aria-hidden="true"><svg><use href="#i-arrow-right"/></svg></span></a>
+    <div class="hero-card">
+      <div class="hero-pine" aria-hidden="true"></div>
+      <div class="hero-head">
+        <h1 id="hero-title" class="split" aria-label="Mobile apps, built to ship."><span class="w" aria-hidden="true"><span style="--w:0">Mobile</span></span> <span class="w" aria-hidden="true"><span style="--w:1">apps,</span></span> <span class="w" aria-hidden="true"><span style="--w:2">built</span></span> <span class="w" aria-hidden="true"><span style="--w:3">to</span></span> <span class="w" aria-hidden="true"><span style="--w:4">ship.</span></span></h1>
+      </div>
+      <div class="cell">
+        <div class="cell-core" aria-hidden="true"></div>
+        <div class="fur"><img class="fur-still" src="src/brand/fur-cell.webp" alt="" width="1000" height="1000" fetchpriority="high"></div>
+        <ul class="comb" id="hero-apps" inert>
+            <li style="--n:0"><a href="apps/#p-olu" aria-label="Olu"><img src="src/products/olu-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
+            <li style="--n:1"><a href="apps/#p-barqr" aria-label="BarQR"><img src="src/products/barqr-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
+            <li style="--n:2"><a href="apps/#p-splice" aria-label="Splice"><img src="src/products/splice-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
+            <li style="--n:3"><a href="apps/#p-nodstop" aria-label="Nodstop"><img src="src/products/nodstop-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
+            <li style="--n:4"><a href="apps/#p-akshara" aria-label="Akshara"><img src="src/products/akshara-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
+            <li style="--n:5"><a href="apps/#p-strata" aria-label="Strata"><img src="src/products/strata-icon.webp" alt="" width="72" height="72" decoding="async"></a></li>
+        </ul>
+        <button class="cell-btn" type="button" aria-expanded="false" aria-controls="hero-apps"><span class="cell-btn-t">Open</span><span class="sr-only"> the apps inside</span></button>
+      </div>
+      <div class="hero-foot">
+        <p class="hero-sub">A studio that puts mobile first: tappable prototypes, Android and iOS apps, web apps and the backends behind them, all the way to release.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary magnetic">Start a project</a>
           <a href="#products" class="btn btn-ghost">See the work</a>
         </div>
       </div>
-      <div class="morse rise" style="--i:3">
-        <button class="morse-stage" type="button" aria-label="Play HEXHAD in Morse code">
-          <span class="morse-fallback" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        </button>
-      </div>
-      </div>
+      <a class="hero-count" href="apps/"><strong>30</strong><span>apps and tools built</span></a>
     </div>
   </section>
 
@@ -204,8 +213,7 @@
   <section class="section" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow"><svg aria-hidden="true"><use href="#hex-cell"/></svg>Services</div>
-        <h2 class="h2" id="services-title">What HEXHAD can <em>build for you.</em></h2>
+        <h2 class="h2" id="services-title">What HEXHAD can build for you.</h2>
         <p class="lede">From the first prototype to the server and the store listing, one engineer does every part, so nothing gets lost between design, app and API.</p>
       </div>
       <div class="services">
@@ -271,8 +279,7 @@
   <section class="section" id="products" aria-labelledby="products-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <div class="eyebrow"><svg aria-hidden="true"><use href="#hex-cell"/></svg>Work</div>
-        <h2 class="h2" id="products-title">Apps of its own. Each one does <em>one job</em> well.</h2>
+        <h2 class="h2" id="products-title">Apps of its own. Each one does one job well.</h2>
         <p class="lede">The best way to judge a studio is by what it has shipped. Most are live on <a class="inline-link" href="https://play.google.com/store/apps/dev?id=8754092113554492303" target="_blank" rel="noopener">Google Play</a>, the Mac, the web and the <a class="inline-link" href="https://marketplace.visualstudio.com/items?itemName=hexhad.peek-document-viewer" target="_blank" rel="noopener">VS Code Marketplace</a>, and a few are still in the works.</p>
         <div class="prod-links head-links">
           <a class="chip-link" href="apps/">All apps <span class="ic" aria-hidden="true"><svg><use href="#i-arrow-right"/></svg></span></a>
@@ -461,7 +468,7 @@
   <section class="section" id="open-source" aria-labelledby="oss-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 class="h2" id="oss-title">Proven in public, <em>on npm.</em></h2>
+        <h2 class="h2" id="oss-title">Proven in public, on npm.</h2>
         <p class="lede">Packages pulled out of real app work and released under an open licence, free for any team to use.</p>
       </div>
 
@@ -515,7 +522,7 @@
   <section class="section" id="principles" aria-labelledby="principles-title">
     <div class="wrap principles">
       <div class="principles-title reveal">
-        <h2 class="h2" id="principles-title">How HEXHAD <em>works.</em></h2>
+        <h2 class="h2" id="principles-title">How HEXHAD works.</h2>
         <p class="lede">The rules behind every app, including the one you bring.</p>
       </div>
       <div>
@@ -538,8 +545,7 @@
   <section class="section" id="studio" aria-labelledby="studio-title">
     <div class="wrap studio">
       <div class="studio-copy reveal">
-        <div class="eyebrow"><svg aria-hidden="true"><use href="#hex-cell"/></svg>Studio</div>
-        <h2 class="h2" id="studio-title">You work directly with <em>Hashan.</em></h2>
+        <h2 class="h2" id="studio-title">You work directly with Hashan.</h2>
         <p>HEXHAD is the studio of <strong>Hashan Dharmapriya</strong>, a senior software engineer in Colombo, Sri Lanka, who leads mobile products at <strong>Mainframe</strong>. Every HEXHAD project is designed, built and shipped by him, so you always talk to the person writing the code.</p>
         <div class="studio-links">
           <a class="chip-link" href="https://linkedin.com/in/hashandharmapriya" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg><use href="#i-linkedin-logo"/></svg></span>LinkedIn</a>
@@ -559,17 +565,16 @@
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="contact-scene" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="contact-mark" data-src="src/brand/hexhad-mark.svg" aria-hidden="true"><img src="src/brand/hexhad-mark.svg" alt="" width="160" height="160" loading="lazy"></div>
-      <div class="reveal">
-        <h2 class="h2" id="contact-title">Have an app in mind? <em>Let&apos;s build it.</em></h2>
+    <div class="contact-card reveal">
+      <div class="contact-copy">
+        <h2 class="h2" id="contact-title">Have an app in mind? Let&apos;s build it.</h2>
         <p class="lede">Tell HEXHAD what you want to make: a new app, a desktop tool, or help with one you already have. Every message gets a personal reply.</p>
         <div class="contact-cta">
-          <a class="btn btn-primary magnetic" href="mailto:hashandharmapriya@gmail.com"><span class="ic" aria-hidden="true"><svg><use href="#i-envelope-simple"/></svg></span>Start a project</a>
+          <a class="btn btn-pine magnetic" href="mailto:hashandharmapriya@gmail.com"><span class="ic" aria-hidden="true"><svg><use href="#i-envelope-simple"/></svg></span>Start a project</a>
           <button class="btn btn-ghost email-copy" type="button" data-copy="hashandharmapriya@gmail.com" aria-label="Copy email address"><span class="ic" aria-hidden="true"><svg><use href="#i-copy"/></svg></span>hashandharmapriya@gmail.com</button>
         </div>
       </div>
+      <div class="contact-side" aria-hidden="true"><svg><use href="#hexhad-mark"/></svg></div>
     </div>
   </section>
 
@@ -592,6 +597,6 @@
 
 <output class="toast glass" id="toast" aria-live="polite"></output>
 
-<script type="module" src="js/main.js?v=34"></script>
+<script type="module" src="js/main.js?v=35"></script>
 </body>
 </html>

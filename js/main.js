@@ -1,8 +1,5 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
-let disposeScene = null; // hero WebGL teardown (+ setTheme), set once the scene mounts
-let morse = null; // liquid Morse hero visual (+ setTheme, replay)
-let contactSetTheme = null; // recolors the contact section's liquid mark
 
 // ── Liquid glass refraction: backdrop-filter:url() only renders in Chromium ──
 if (navigator.userAgentData && CSS.supports('backdrop-filter', 'url(#lg-refract) blur(1px)')) {
@@ -19,9 +16,6 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f4f5f6' : '#0a0b0d';
   const next = theme === 'light' ? 'dark' : 'light';
   document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', `Switch to ${next} appearance`));
-  disposeScene?.setTheme?.(theme);
-  morse?.setTheme(theme);
-  contactSetTheme?.(theme);
 }
 function switchTheme(theme) {
   // cross-fade instead of an abrupt brightness jump
@@ -120,22 +114,20 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
 }
 
-// ── Scroll: nav hides on the way down, returns on the way up; hero copy drifts out ──
+const cell = document.querySelector('.cell');
+
+// ── Scroll: nav hides on the way down, returns on the way up ──
 const nav = document.querySelector('.nav');
-const hero = document.getElementById('top');
-const heroCopy = hero?.querySelector('.hero-grid');
 let lastY = scrollY;
 let scrollQueued = false;
 function onScroll() {
   scrollQueued = false;
   const y = scrollY;
   const dy = y - lastY;
+  tabbar?.classList.toggle('tab-rest', y < 60 && !!cell); // on phones the hero gets the whole screen first
   if (Math.abs(dy) > 6) { nav?.classList.toggle('nav-hidden', dy > 0 && y > 160); lastY = y; }
-  if (heroCopy && !reducedMotion) {
-    const drift = Math.min(Math.max(y / hero.offsetHeight, 0), 1);
-    heroCopy.style.setProperty('--drift', drift.toFixed(3));
-  }
 }
+onScroll();
 addEventListener('scroll', () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
 // ── Magnetic primary buttons: pulled toward a nearby pointer, sprung back on leave ──
@@ -182,72 +174,30 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
   });
 });
 
-// ── Hero: HEXHAD in liquid Morse (lazy, after load + idle) ──
-const stage = document.querySelector('.morse-stage');
-const canVibrate = 'vibrate' in navigator && matchMedia('(pointer: coarse)').matches;
-let morseMod = null;
-let currentLetter = 0;
-function showLetter(i) {
-  currentLetter = i;
+// ── Hero: a cell of fur (js/fur.js). "Open" parts it and shows six apps; the still picture stays without WebGL ──
+if (cell) {
+  const btn = cell.querySelector('.cell-btn');
+  const comb = cell.querySelector('.comb');
+  let fur = null;
+  const setOpen = (on) => {
+    cell.classList.toggle('is-open', on);
+    btn.setAttribute('aria-expanded', String(on));
+    btn.querySelector('.cell-btn-t').textContent = on ? 'Close' : 'Open';
+    comb.inert = !on;
+    fur?.setOpen(on);
+  };
+  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  cell.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !comb.inert) { setOpen(false); btn.focus(); } });
+  const boot = async () => {
+    try {
+      const { mountFur } = await import('./fur.js?v=1');
+      fur = mountFur({ host: cell.querySelector('.fur'), reducedMotion });
+      if (!comb.inert) fur?.setOpen(true); // opened before the fur arrived
+    } catch (err) {
+      console.warn('[hero] fur unavailable, using the still picture', err);
+    }
+  };
+  const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
+  if (document.readyState === 'complete') idle(boot, { timeout: 600 });
+  else window.addEventListener('load', () => idle(boot, { timeout: 600 }), { once: true });
 }
-stage?.addEventListener('click', () => {
-  const i = morse ? morse.replay() : currentLetter;
-  if (canVibrate && morseMod) navigator.vibrate(morseMod.vibration(morseMod.WORD[i]));
-});
-async function mountMorseScene() {
-  if (!stage) return;
-  try {
-    morseMod = await import('./morse-liquid.js?v=8');
-    if (!document.createElement('canvas').getContext('webgl2')) return; // static dots stay
-    morse = await morseMod.mountMorse({ host: stage, reducedMotion, theme: root.dataset.theme, onLetter: showLetter });
-    morse.setTheme(root.dataset.theme); // theme may have changed mid-load
-  } catch (err) {
-    console.warn('[hero] liquid Morse unavailable, using the static dots', err);
-  }
-}
-
-// ── Hero WebGL (lazy: after load + idle) ──
-async function mountScene() {
-  const host = document.querySelector('.scene-host');
-  if (!host) return;
-  const probe = document.createElement('canvas');
-  if (!probe.getContext('webgl2')) return; // CSS gradient + static mark stay
-  try {
-    const { mountLiquidScene } = await import('./liquid-scene.js?v=10');
-    disposeScene = await mountLiquidScene({
-      host,
-      markEl: null, // the hero shows the product honeycomb; the liquid mark lives in the contact section
-      reducedMotion,
-      theme: root.dataset.theme,
-    });
-    disposeScene.setTheme(root.dataset.theme); // theme may have changed mid-load
-  } catch (err) {
-    console.warn('[hero] WebGL scene unavailable, using CSS fallback', err);
-  }
-}
-// Closing liquid mark above the contact headline: mounted once the section is near the viewport.
-async function mountContactMark() {
-  const host = document.querySelector('.contact-scene');
-  if (!host || !document.createElement('canvas').getContext('webgl2')) return;
-  try {
-    const { mountLiquidScene } = await import('./liquid-scene.js?v=10');
-    const dispose = await mountLiquidScene({
-      host, markEl: document.querySelector('.contact-mark'), reducedMotion, theme: root.dataset.theme, gradient: false, markStyle: 'liquid',
-    });
-    contactSetTheme = dispose.setTheme;
-    dispose.setTheme(root.dataset.theme);
-  } catch (err) {
-    console.warn('[contact] WebGL mark unavailable, using the static logo', err);
-  }
-}
-const contactEl = document.getElementById('contact');
-if (contactEl) {
-  const nearIO = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { nearIO.disconnect(); mountContactMark(); }
-  }, { rootMargin: '400px 0px' });
-  nearIO.observe(contactEl);
-}
-
-const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
-const boot = () => { idle(mountMorseScene, { timeout: 800 }); idle(mountScene, { timeout: 1500 }); };
-if (document.readyState === 'complete') boot(); else window.addEventListener('load', boot, { once: true });
