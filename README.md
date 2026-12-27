@@ -48,7 +48,7 @@ The site is static with no build step, so GitHub Pages serves it straight from `
 | **What We Cook**: decide what to cook tonight | Android | [website](https://what-we-cook-web.vercel.app/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.whatwecook) |
 | **Nodstop**: sleep on the bus. Wake up at your stop | Android | [website](https://nodstop-web.vercel.app/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.nodstop) |
 | **Ripple**: know when someone walks between your phone and your WiFi router | Android | [website](https://ripple-web-eight.vercel.app/) · [Google Play](https://play.google.com/store/apps/details?id=com.hexhad.ripple) |
-| **Montage**: an offline video editor (in the works) | Android | |
+| **Montiva**: a video editor for your phone (in the works) | Android | |
 | **Lattice**: ten puzzle and duel games on one grid (in the works) | Android, iOS | |
 | **Long Way Home**: a calm, endless drive through rain, sun and mist, with lofi on the radio | Web | [play now](https://long-way-home-tawny.vercel.app/) |
 | **The Starry Night**: Van Gogh's painting, alive: flowing brush paths, glowing stars and an endless dive into it | Web | [open the app](https://starry-night-kappa.vercel.app/) |
